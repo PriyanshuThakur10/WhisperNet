@@ -19,51 +19,53 @@ export const SigninCard = ({
 
     const navigate = useNavigate();
 
-    
-
     return (
-        <Card classname="w-full h-full">
-            <CardHeader>
-                <CardTitle>Sign In</CardTitle>
-                <CardDescription>Sign in to access your account</CardDescription>
+        <Card className="w-full bg-slate-900 border-slate-800 shadow-2xl backdrop-blur-sm">
+            <CardHeader className="space-y-1">
+                <CardTitle className="text-xl font-bold text-white text-center">Sign In</CardTitle>
+                <CardDescription className="text-slate-400 text-center text-xs">
+                    Sign in to access your WhisperNet account
+                </CardDescription>
 
                 {validationError && (
-                    <div className='bg-destructive/15 p-4 rounded-md flex items-center gap-x-2 text-sm text-destructive mb-6'>
-                        <TriangleAlert className='size-5' />
+                    <div className='bg-destructive/10 border border-destructive/20 p-3 rounded-xl flex items-center gap-x-2 text-xs text-destructive mt-3'>
+                        <TriangleAlert className='size-4 shrink-0' />
                         <p>{validationError.message}</p>
                     </div>
                 )}
 
                 {error && (
-                    <div className='bg-destructive/15 p-4 rounded-md flex items-center gap-x-2 text-sm text-destructive mb-6'>
-                        <TriangleAlert className='size-5' />
+                    <div className='bg-destructive/10 border border-destructive/20 p-3 rounded-xl flex items-center gap-x-2 text-xs text-destructive mt-3'>
+                        <TriangleAlert className='size-4 shrink-0' />
                         <p>{error.message}</p>
                     </div>
                 )}
 
                 {isSuccess && (
-                    <div className='bg-primary/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-primary mb-5'>  
-                        <FaCheck className='size-5' />
-                        <p>
-                            Successfully signed in. You will be redirected to the home page in a few seconds.
-                            <LucideLoader2 className="animate-spin ml-2" />
+                    <div className='bg-emerald-500/10 border border-emerald-500/20 p-3 rounded-xl flex items-center gap-x-2 text-xs text-emerald-450 mt-3'>  
+                        <FaCheck className='size-4 shrink-0 text-emerald-450' />
+                        <p className="flex items-center gap-1 text-emerald-450">
+                            Successfully signed in. Redirecting...
+                            <LucideLoader2 className="animate-spin size-3.5 ml-1" />
                         </p>
                     </div>
                 )}
 
             </CardHeader>
 
-            <CardContent>
-                <form className='space-y-3' onSubmit={onSigninFormSubmit}>
+            <CardContent className="pt-2">
+                <form className='space-y-4' onSubmit={onSigninFormSubmit}>
                     <Input
+                        className="bg-slate-950 border-slate-800 focus-visible:ring-slack focus-visible:ring-offset-0 text-slate-100 placeholder:text-slate-500 h-11 px-4 rounded-xl"
                         disabled={isPending}
-                        placeholder="Email"
+                        placeholder="Email Address"
                         required
                         type="email"
                         value={signinForm.email}
                         onChange={(e) => setSigninForm({ ...signinForm, email: e.target.value })}
                     />
                     <Input
+                        className="bg-slate-950 border-slate-800 focus-visible:ring-slack focus-visible:ring-offset-0 text-slate-100 placeholder:text-slate-500 h-11 px-4 rounded-xl"
                         disabled={isPending}
                         placeholder="Password"
                         required
@@ -72,19 +74,27 @@ export const SigninCard = ({
                         onChange={(e) => setSigninForm({ ...signinForm, password: e.target.value })}
                     />
 
-                    <Button className="w-full" disabled={isPending} size="lg" type="submit">    
-                        Continue
+                    <Button 
+                        className="w-full bg-gradient-to-r from-slack to-slack-medium text-white hover:opacity-90 active:scale-[0.99] transition-all font-semibold h-11 rounded-xl shadow-md mt-2 flex items-center justify-center gap-2" 
+                        disabled={isPending} 
+                        size="lg" 
+                        type="submit"
+                    >    
+                        {isPending ? (
+                            <>
+                                <LucideLoader2 className="animate-spin size-4" />
+                                Signing In...
+                            </>
+                        ) : 'Continue'}
                     </Button>
                 </form>
 
-                <Separator className='my-5' />
+                <Separator className='my-5 bg-slate-800' />
 
-                <p
-                    className='text-s text-muted-foreground mt-4'
-                >
-                    Donot have an account ? {' '}
+                <p className='text-xs text-slate-400 text-center mt-2'>
+                    Don't have an account?{' '}
                     <span 
-                        className='text-sky-600 hover:underline cursor-pointer'
+                        className='text-indigo-400 hover:text-indigo-300 hover:underline cursor-pointer font-semibold transition-colors'
                         onClick={() => navigate('/auth/signup')}
                     >
                         Sign Up

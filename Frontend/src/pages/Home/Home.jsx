@@ -19,7 +19,7 @@ export const Home = () => {
 
         console.log('Workspaces downloaded is', workspaces);
 
-        if(workspaces.length === 0 || !workspaces) {
+        if(!workspaces || workspaces.length === 0) {
             console.log('No workspaces found, creating one');
             setOpenCreateWorkspaceModal(true);
 

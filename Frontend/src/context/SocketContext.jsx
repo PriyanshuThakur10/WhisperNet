@@ -1,4 +1,4 @@
-import { createContext, useState } from 'react';
+import { createContext, useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 
 import { useChannelMessages } from '@/hooks/context/useChannelMessages';
@@ -8,14 +8,26 @@ const SocketContext = createContext();
 export const SocketContextProvider = ({ children }) => {
 
     const [currentChannel, setCurrentChannel] = useState(null);
-    const { messageList, setMessageList } = useChannelMessages();
+    const { setMessageList } = useChannelMessages();
 
-    const socket = io(import.meta.env.VITE_BACKEND_SOCKET_URL);
+    const socketRef = useRef(null);
+    if (!socketRef.current) {
+        socketRef.current = io(import.meta.env.VITE_BACKEND_SOCKET_URL);
+    }
+    const socket = socketRef.current;
 
-    socket.on('NewMessageReceived', (data) => {
-        console.log('New message received', data);
-        setMessageList([...messageList, data]);
-    });
+    useEffect(() => {
+        const handleNewMessage = (data) => {
+            console.log('New message received', data);
+            setMessageList((prevMessages) => [...prevMessages, data]);
+        };
+
+        socket.on('NewMessageReceived', handleNewMessage);
+
+        return () => {
+            socket.off('NewMessageReceived', handleNewMessage);
+        };
+    }, [socket, setMessageList]);
 
     async function joinChannel(channelId) {
         socket.emit('JoinChannel', { channelId }, (data) => {
